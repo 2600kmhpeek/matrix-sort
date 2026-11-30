@@ -24,3 +24,9 @@ __pycache__/
 .coverage.*
 coverage.xml
 htmlcov/
+
+# База данных SQLite
+data/*.db
+data/*.db-journal
+data/*.sqlite
+data/*.sqlite3

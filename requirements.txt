@@ -4,3 +4,6 @@ requests
 pytest
 pytest-cov
 flake8
+SQLAlchemy
+alembic
+pandas
