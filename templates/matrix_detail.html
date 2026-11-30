@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — МатрСорт-16{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">← к списку</a></p>
+<h1>{{ item.title }}</h1>
+<p class="muted">
+  {{ item.rows }} × {{ item.cols }} · создана {{ item.created_at.replace("T", " ") }}
+  {% for name in item.tags %}<span class="tag">{{ name }}</span>{% endfor %}
+</p>
+
+<div class="layout">
+  <section class="panel">
+    <h2>Исходная матрица</h2>
+    <table class="matrix">
+      {% for row in item.matrix %}
+      <tr>{% for value in row %}<td>{{ value|num }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Элементы по убыванию</h2>
+    <table class="matrix">
+      {% for chunk in item.sorted|batch(item.cols) %}
+      <tr>{% for value in chunk %}<td>{{ value|num }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table>
+    {% if item.run %}
+    <p class="muted small">Сортировка №{{ item.run.id }} · {{ item.run.duration_ms }} мс · {{ item.run.created_at.replace("T", " ") }}</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="stats">
+  <div class="card"><b>{{ analysis.stats.count }}</b><span>элементов</span></div>
+  <div class="card"><b>{{ analysis.stats.mean|num }}</b><span>среднее</span></div>
+  <div class="card"><b>{{ analysis.stats.median|num }}</b><span>медиана</span></div>
+  <div class="card"><b>{{ analysis.stats.std|num }}</b><span>ст. отклонение</span></div>
+  <div class="card"><b>{{ analysis.stats.min|num }}</b><span>минимум</span></div>
+  <div class="card"><b>{{ analysis.stats.max|num }}</b><span>максимум</span></div>
+</section>
+
+<section class="panel">
+  <h2>Анализ и прогноз</h2>
+  <p>Тренд отсортированного ряда: <b>{{ analysis.trend }}</b>.</p>
+  <p>Следующие значения по линейному тренду:
+    {% for value in analysis.forecast %}<span class="tag">{{ value|num }}</span>{% endfor %}
+  </p>
+  <p class="muted small">Данные получены из API <code>/api/matrices/{{ item.id }}/analysis</code> и модуля analytics.py.</p>
+</section>
+{% endblock %}

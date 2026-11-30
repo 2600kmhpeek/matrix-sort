@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}МатрСорт-16{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ settings.theme }}">
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">МатрСорт-16</a>
+    <span class="muted">хранилище матриц и анализ</span>
+    <span class="user">{{ user.display_name }}</span>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>ЛР №5 · SQLite + SQLAlchemy + Flask</footer>
+</body>
+</html>
