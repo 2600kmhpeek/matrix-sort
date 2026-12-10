@@ -41,6 +41,9 @@ jobs:
       - name: Seed demo data
         run: python -m src.seed
 
+      - name: Expert system smoke test
+        run: python -m src.expert_system --demo
+
       - name: Tests with coverage
         run: |
           python -m pytest tests/ -v \
