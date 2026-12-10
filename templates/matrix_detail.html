@@ -48,4 +48,28 @@
   </p>
   <p class="muted small">Данные получены из API <code>/api/matrices/{{ item.id }}/analysis</code> и модуля analytics.py.</p>
 </section>
+
+<section class="panel expert">
+  <h2>Экспертная система</h2>
+  {% if expert.recommendations %}
+    <ul class="recommendations">
+      {% for text in expert.recommendations %}
+      <li>{{ text }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Рекомендаций нет.</p>
+  {% endif %}
+  <h3>Цепочка сработавших правил</h3>
+  <ol class="rules">
+    {% for rule in expert.applied_rules %}
+    <li>
+      <b>[{{ rule.id }}] {{ rule.name }}</b><br>
+      <span class="muted">ЕСЛИ {{ rule.condition }}</span>
+      {% if rule.recommendation %}<br>ТО {{ rule.recommendation }}{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="muted small">Данные получены из API <code>/api/matrices/{{ item.id }}/expert</code>, правила — из rules.json.</p>
+</section>
 {% endblock %}

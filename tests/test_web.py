@@ -36,6 +36,7 @@ def test_create_matrix_through_form(client):
     assert "Из формы" in page
     assert "Элементы по убыванию" in page
     assert "Анализ и прогноз" in page
+    assert "Экспертная система" in page
 
 
 def test_invalid_form_shows_error(client):

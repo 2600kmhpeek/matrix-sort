@@ -1,7 +1,7 @@
 """REST API для доступа к хранилищу матриц."""
 from flask import Blueprint, g, jsonify, request
 
-from src import analytics, repository
+from src import analytics, expert_system, repository
 
 API_VERSION = "1.2"
 api_bp = Blueprint("api", __name__, url_prefix="/api")
@@ -112,3 +112,17 @@ def analysis(matrix_id: int):
         return error("INVALID_QUERY", "Параметр steps должен быть целым")
     result = analytics.analyze_matrix(data["matrix"], steps)
     return jsonify({"matrix_id": matrix_id, **result})
+
+
+@api_bp.get("/matrices/<int:matrix_id>/expert")
+def expert(matrix_id: int):
+    data = repository.get_matrix(g.db, g.user, matrix_id)
+    if data is None:
+        return error("NOT_FOUND", "Матрица не найдена", 404)
+    result = expert_system.analyze_record(data)
+    return jsonify({
+        "matrix_id": matrix_id,
+        "recommendations": result["recommendations"],
+        "applied_rules": result["applied_rules"],
+        "facts": result["facts"],
+    })

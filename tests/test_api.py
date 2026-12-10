@@ -102,3 +102,13 @@ def test_invalid_query(client):
     assert client.get("/api/matrices?page=x").status_code == 400
     create(client)
     assert client.get("/api/matrices/1/analysis?steps=x").status_code == 400
+
+
+def test_expert_endpoint(client):
+    matrix_id = create(client, "ЭС", [[1, 2], [3, 4]], ["expert"]).get_json()["id"]
+    data = client.get(f"/api/matrices/{matrix_id}/expert").get_json()
+    assert data["matrix_id"] == matrix_id
+    assert data["recommendations"]
+    assert data["applied_rules"]
+    assert data["facts"]["size"] == 4
+    assert client.get("/api/matrices/999/expert").status_code == 404
