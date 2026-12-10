@@ -61,6 +61,17 @@ curl -X POST http://127.0.0.1:5050/api/matrices \
   -d '{"title":"Пример","matrix":[[1,2],[3,4]],"tags":["демо"]}'
 ```
 
+## Экспертная система (ЛР №6)
+
+```bash
+python -m src.expert_system --demo      # встроенный пример
+python -m src.expert_system --matrix 1  # анализ матрицы из БД
+python -m src.expert_system             # меню: анализ, правила, добавление
+```
+
+Правила хранятся в `rules.json`. API: `GET /api/matrices/{id}/expert`.
+Веб-интерфейс показывает рекомендации и цепочку сработавших правил.
+
 ## Тестирование
 
 ```bash

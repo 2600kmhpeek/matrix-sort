@@ -4,7 +4,7 @@ import os
 from flask import (Flask, abort, flash, g, redirect, render_template,
                    request, url_for)
 
-from src import analytics, repository
+from src import analytics, expert_system, repository
 from src.api import api_bp
 from src.database import (DEFAULT_DB_URL, init_db, make_engine,
                           make_session_factory)
@@ -91,9 +91,10 @@ def create_app(database_url: str | None = None) -> Flask:
         if item is None:
             abort(404)
         analysis = analytics.analyze_matrix(item["matrix"])
+        expert = expert_system.analyze_record(item)
         return render_template("matrix_detail.html", item=item,
-                               analysis=analysis, settings=g.settings,
-                               user=g.user)
+                               analysis=analysis, expert=expert,
+                               settings=g.settings, user=g.user)
 
     @app.post("/matrices/<int:matrix_id>/delete")
     def delete_matrix_view(matrix_id: int):
