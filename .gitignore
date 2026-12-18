@@ -30,3 +30,8 @@ data/*.db
 data/*.db-journal
 data/*.sqlite
 data/*.sqlite3
+
+# Локальная конфигурация и журнал CRM
+config.json
+crm_sync.log
+crm_mock.log

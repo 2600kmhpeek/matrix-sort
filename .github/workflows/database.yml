@@ -44,6 +44,14 @@ jobs:
       - name: Expert system smoke test
         run: python -m src.expert_system --demo
 
+      - name: CRM integration smoke test
+        run: |
+          python crm_mock_server.py > crm_mock.log 2>&1 &
+          CRM_PID=$!
+          trap 'kill $CRM_PID' EXIT
+          sleep 1
+          python -m src.crm_client --all --config config.example.json
+
       - name: Tests with coverage
         run: |
           python -m pytest tests/ -v \
